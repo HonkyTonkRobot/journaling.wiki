@@ -8,7 +8,13 @@ make your edits push it back up, or make a copy for your next repo.
 All you need to do is:
 
 ```zsh
-cp CURRENT_REPO.wiki NEW_REPO.wiki
+git clone https://github.com/user-name/NEW_REPO.wiki
+```
+
+then copy the repo from your template repo to your new repo
+
+```zsh
+cp CURRENT_REPO.wiki/* NEW_REPO.wiki/
 ```
 
 Current repo is the name of your repo

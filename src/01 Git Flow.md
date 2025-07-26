@@ -46,7 +46,7 @@ flowchart LR
   classDef env fill:#f1f8e9,stroke:#8bc34a,font-weight:bold;
   class FEAT1 feat;
   class DEV,STAGING,MAIN env;
-
+```
 
 This repo uses a two-stage deployment flow:
 

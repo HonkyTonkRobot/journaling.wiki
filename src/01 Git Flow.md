@@ -46,3 +46,30 @@ flowchart LR
   classDef env fill:#f1f8e9,stroke:#8bc34a,font-weight:bold;
   class FEAT1 feat;
   class DEV,STAGING,MAIN env;
+
+
+This repo uses a two-stage deployment flow:
+
+- ✅ **Merge to `main` → Automatic deploy to Staging**
+- ✅ **Create Git Tag (via GitHub Release) → Deploy to Production**
+
+This gives us:
+- Continuous integration + delivery to **staging**
+- Controlled, manual promotion to **production**
+
+---
+
+## 🔀 Git Flow Diagram
+
+```mermaid
+flowchart LR
+  FEAT[feat/*] --> DEV[dev]
+  DEV --> MAIN[main]
+  MAIN --> STAGING[🚀 Deploy: Staging]
+  TAG[v1.2.0] --> PROD[🚀 Deploy: Production]
+
+  classDef feat fill:#e0f7fa,stroke:#26c6da;
+  classDef env fill:#f1f8e9,stroke:#8bc34a,font-weight:bold;
+  class FEAT,DEV feat;
+  class MAIN,STAGING,PROD env;
+

@@ -1,0 +1,32 @@
+# Git Flow: Feature to Production
+
+This repository uses an environment-based branching model to promote code through multiple stages before reaching production.
+
+## 🔀 Branching Strategy
+
+- **`feat/*`**: Feature branches for individual tasks or changes.
+- **`dev`**: Integrates features for internal QA and development testing.
+- **`staging`**: Pre-production branch for final validation and UAT.
+- **`main` / `production`**: Stable production-ready code.
+
+## 🗂️ Branch Promotion Flow
+
+```mermaid
+%%{init: {"theme": "default"}}%%
+flowchart LR
+  subgraph Feature Development
+    FEAT1[feat/login-form]
+    FEAT2[feat/dashboard-ui]
+  end
+
+  FEAT1 --> DEV[dev]
+  FEAT2 --> DEV
+
+  DEV --> STAGE[staging]
+  STAGE --> PROD[main / production]
+
+  classDef feat fill:#e0f7fa,stroke:#26c6da;
+  classDef env fill:#f1f8e9,stroke:#8bc34a,font-weight:bold;
+
+  class FEAT1,FEAT2 feat;
+  class DEV,STAGE,PROD env;

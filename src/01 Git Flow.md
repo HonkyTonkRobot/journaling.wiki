@@ -30,3 +30,19 @@ flowchart LR
 
   class FEAT1,FEAT2 feat;
   class DEV,STAGE,PROD env;
+```
+
+
+## 🧭 Branching Model
+
+```mermaid
+flowchart LR
+  FEAT1[feat/*] --> DEV[dev]
+  DEV --> STAGING[staging]
+  STAGING --> MAIN[main / production]
+  MAIN --> TAG[🔖 GitHub Release]
+
+  classDef feat fill:#e0f7fa,stroke:#26c6da;
+  classDef env fill:#f1f8e9,stroke:#8bc34a,font-weight:bold;
+  class FEAT1 feat;
+  class DEV,STAGING,MAIN env;
